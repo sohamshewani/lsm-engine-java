@@ -1,0 +1,15 @@
+#!/bin/bash
+# This script runs all the unit and integration tests for the lsm-engine-java project.
+
+cd tests
+
+# Run unit tests
+./KeyValueStoreTest.sh && echo 'KeyValueStoreTest passed' || echo 'KeyValueStoreTest failed'
+./LogManagerTest.sh && echo 'LogManagerTest passed' || echo 'LogManagerTest failed'
+./MergeModuleTest.sh && echo 'MergeModuleTest passed' || echo 'MergeModuleTest failed'
+./BloomFilterManagerTest.sh && echo 'BloomFilterManagerTest passed' || echo 'BloomFilterManagerTest failed'
+
+# Run integration tests
+./integration-tests.sh && echo 'IntegrationTests passed' || echo 'IntegrationTests failed'
+
+cd ..
